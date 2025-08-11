@@ -362,5 +362,20 @@
       }catch(e){ lsBump(); }
     })();
   </script>
+
+  <script>
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('img').forEach(img => {
+    img.loading = 'lazy';
+    img.referrerPolicy = 'no-referrer';
+    if (!img.getAttribute('onerror')) {
+      img.setAttribute('onerror',
+        "this.onerror=null; this.src='https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1200&q=80';"
+      );
+    }
+  });
+});
+</script>
+
 </body>
 </html>
